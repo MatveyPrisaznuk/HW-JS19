@@ -17,7 +17,11 @@ const inputEl = document.querySelector("#name-input");
 const spanRef = document.querySelector("#name-output");
 
 inputEl.addEventListener("input", (event) => {
-  spanRef.textContent = event.target.value;
+  if (event.target.value === "") {
+    spanRef.textContent = "незнайомець";
+  } else {
+    spanRef.textContent = event.target.value;
+  }
 });
 
 //--------------------------
@@ -26,18 +30,19 @@ const inputRef = document.querySelector("#validation-input");
 inputRef.addEventListener("blur", (event) => {
   const reqLength = +event.target.dataset.length;
   const curLegth = event.target.value.length;
-  if (curLegth < reqLength) {
-    inputRef.classList.add("invalid");
-  } else {
+  inputRef.classList.remove("valid", "invalid");
+  if (curLegth === reqLength) {
     inputRef.classList.add("valid");
+  } else {
+    inputRef.classList.add("invalid");
   }
 });
 
 //--------------------------
 
-const inpRef = document.querySelector("#font-size-control")
-const textRef = document.querySelector("#text")
+const inpRef = document.querySelector("#font-size-control");
+const textRef = document.querySelector("#text");
 
 inpRef.addEventListener("input", (event) => {
-  textRef.style.fontSize = event.target.value + "px"
-})
+  textRef.style.fontSize = event.target.value + "px";
+});
